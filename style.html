@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Inclusão Acessível — Exemplo</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Skip links -->
+  <nav aria-label="Links de pulo" class="skip-nav">
+    <a class="skip" href="#conteudo">Pular para conteúdo</a>
+    <a class="skip" href="#menu">Pular para navegação</a>
+    <a class="skip" href="#rodape">Pular para rodapé</a>
+  </nav>
+
+  <!-- aria-live status -->
+  <div id="aria-status" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+  <header class="header" role="banner">
+    <div class="container header-inner">
+      <a class="logo" href="#conteudo" aria-label="Início - Inclusão Acessível">♿ Inclusão Acessível</a>
+
+      <div class="controls" role="group" aria-label="Ferramentas de acessibilidade">
+        <button id="contrastBtn" class="btn" aria-pressed="false">Contraste (C)</button>
+        <button id="decreaseBtn" class="btn" aria-label="Diminuir fonte (−)">A−</button>
+        <button id="resetBtn" class="btn" aria-label="Restaurar fonte">100%</button>
+        <button id="increaseBtn" class="btn" aria-label="Aumentar fonte (+)">A+</button>
+        <button id="readableBtn" class="btn" aria-pressed="false">Legibilidade</button>
+        <button id="ttsBtn" class="btn" aria-pressed="false">Ler em voz (R)</button>
+        <button id="librasBtn" class="btn" aria-pressed="false">Libras (L)</button>
+      </div>
+    </div>
+
+    <div class="container instructions">
+      <p id="instrucoes">Atalhos: <strong>+</strong> e <strong>-</strong> (tamanho), <strong>C</strong> (contraste), <strong>R</strong> (voz), <strong>L</strong> (Libras).</p>
+    </div>
+  </header>
+
+  <nav id="menu" class="nav" aria-label="Navegação principal">
+    <div class="container">
+      <ul class="menu">
+        <li><a href="#servicos">Serviços</a></li>
+        <li><a href="#recursos">Recursos</a></li>
+        <li><a href="#video">Vídeo</a></li>
+        <li><a href="#contato">Contato</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main id="conteudo" role="main" tabindex="-1" class="container">
+    <section class="hero" aria-labelledby="titulo-hero">
+      <h1 id="titulo-hero">Tecnologia e inclusão para todas as pessoas</h1>
+      <p class="lead">Personalize a experiência com os botões acima — alto contraste, tamanho de fonte, leitura em voz e Janela de Libras.</p>
+      <a class="cta" href="#recursos">Conheça os recursos</a>
+    </section>
+
+    <section id="servicos" aria-labelledby="h-servicos" class="grid">
+      <h2 id="h-servicos">Serviços de acessibilidade digital</h2>
+
+      <article class="card" aria-labelledby="s1">
+        <h3 id="s1">Auditoria de acessibilidade</h3>
+        <p>Mapeamos barreiras e orientamos correções seguindo WCAG.</p>
+      </article>
+
+      <article class="card" aria-labelledby="s2">
+        <h3 id="s2">Treinamentos</h3>
+        <p>Capacitamos equipes de design e engenharia.</p>
+      </article>
+
+      <article class="card" aria-labelledby="s3">
+        <h3 id="s3">Suporte contínuo</h3>
+        <p>Testes com usuários e monitoramento de conformidade.</p>
+      </article>
+    </section>
+
+    <section id="recursos" aria-labelledby="h-recursos">
+      <h2 id="h-recursos">Recursos inclusivos deste site</h2>
+
+      <details>
+        <summary>Teclado e leitor de tela</summary>
+        <ul>
+          <li>Links de pulo, ordem de tabulação, foco visível</li>
+          <li>Landmarks ARIA e rótulos descritivos</li>
+          <li>Mensagens via aria-live</li>
+        </ul>
+      </details>
+
+      <details>
+        <summary>Personalização visual</summary>
+        <ul>
+          <li>Alto contraste e modo legibilidade</li>
+          <li>Controle de tamanho da fonte</li>
+        </ul>
+      </details>
+
+      <details>
+        <summary>Audiodescrição e Libras</summary>
+        <ul>
+          <li>Leitura em voz alta do conteúdo</li>
+          <li>Vídeos com legendas e transcrição</li>
+          <li>Janela opcional com intérprete de Libras</li>
+        </ul>
+      </details>
+    </section>
+
+    <section id="video" aria-labelledby="h-video">
+      <h2 id="h-video">Vídeo demonstrativo com legendas</h2>
+      <p>Ative as legendas no player; abaixo há transcrição.</p>
+
+      <figure>
+        <video id="demoVideo" controls width="100%" aria-describedby="desc-video">
+          <source src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4" type="video/mp4">
+          <track label="Português (Brasil)" kind="subtitles" srclang="pt-BR"
+                 src="https://raw.githubusercontent.com/mdn/learning-area/main/html/multimedia-and-embedding/video-and-audio-content/adding-captions/subtitles.vtt" default>
+          Seu navegador não suporta vídeo HTML5.
+        </video>
+        <figcaption id="desc-video">Demonstração de vídeo com pistas de legenda.</figcaption>
+      </figure>
+
+      <details class="transcription">
+        <summary>Transcrição textual</summary>
+        <p>[Transcrição de exemplo] Olá! Este é um vídeo demonstrativo — incluímos legendas e transcrição para pessoas surdas ou com perda auditiva.</p>
+      </details>
+    </section>
+
+    <section id="contato" aria-labelledby="h-contato" class="grid">
+      <h2 id="h-contato">Fale conosco</h2>
+
+      <form id="contactForm" class="card" aria-describedby="ajuda-form">
+        <p id="ajuda-form">Campos obrigatórios marcados com *</p>
+
+        <label for="nome">Nome *</label>
+        <input id="nome" name="nome" required class="input">
+
+        <label for="email">E-mail *</label>
+        <input id="email" name="email" type="email" required class="input">
+
+        <label for="mensagem">Mensagem</label>
+        <textarea id="mensagem" name="mensagem" rows="4" class="input"></textarea>
+
+        <button type="submit" class="btn primary">Enviar</button>
+      </form>
+
+      <aside class="card" aria-labelledby="h-ajuda">
+        <h3 id="h-ajuda">Precisa de ajuda rápida?</h3>
+        <ul>
+          <li><a href="#instrucoes">Como usar os controles</a></li>
+          <li><a href="#recursos">Ver recursos</a></li>
+          <li><button id="focusMain" class="link">Focar no conteúdo</button></li>
+        </ul>
+      </aside>
+    </section>
+  </main>
+
+  <!-- Libras modal (escondido por padrão) -->
+  <div id="librasModal" class="libras" role="dialog" aria-label="Janela de Libras" aria-hidden="true">
+    <div class="libras-inner" role="document">
+      <div class="libras-header">
+        <strong>Intérprete de Libras (demo)</strong>
+        <button id="closeLibras" class="btn sm" aria-label="Fechar janela de Libras">Fechar</button>
+      </div>
+      <video controls muted width="100%" aria-label="Vídeo demonstrativo de intérprete de Libras">
+        <source src="https://cdn.coverr.co/videos/coverr-happy-woman-4625/1080p.mp4" type="video/mp4">
+        Seu navegador não suporta vídeo HTML5.
+      </video>
+      <p class="text-xs">Substitua por sua janela de intérprete de Libras real.</p>
+    </div>
+  </div>
+
+  <footer id="rodape" class="footer" role="contentinfo">
+    <div class="container">
+      <p>© <span id="year"></span> Inclusão Acessível — Boas práticas de acessibilidade.</p>
+      <nav aria-label="Rodapé">
+        <ul class="menu">
+          <li><a href="#conteudo">Início</a></li>
+          <li><a href="#servicos">Serviços</a></li>
+          <li><a href="#contato">Contato</a></li
